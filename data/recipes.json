@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "opskrifter": [
+    {
+      "id": "bradepande",
+      "navn": "Bradepandepizza",
+      "undertitel": "Stræk og fold",
+      "type": "pan",
+      "kortBeskrivelse": "Luftig, sprød bund i bradepande. Ingen æltning, kun et par strammere med våd hånd.",
+      "emoji": "🍕",
+
+      "reference": {
+        "mel": 325,
+        "form": { "type": "rektangel", "bredde": 30, "laengde": 23 },
+        "timer": 3,
+        "temperatur": 21,
+        "friskGaer": 7,
+        "hydrering": 70
+      },
+
+      "skalering": { "type": "areal" },
+
+      "ingredienser": [
+        { "id": "mel",    "navn": "Hvedemel eller Tipo 00", "rolle": "mel",   "procent": 100, "afrunding": 1 },
+        { "id": "vand",   "navn": "Lunkent vand", "note": "ca. 30 °C", "rolle": "vand", "procent": 70, "afrunding": 1 },
+        { "id": "olie",   "navn": "Olivenolie", "procent": 2.5, "afrunding": 1 },
+        { "id": "salt",   "navn": "Salt", "procent": 2, "afrunding": 0.5 },
+        { "id": "sukker", "navn": "Sukker", "note": "valgfrit", "procent": 0.8, "afrunding": 0.5 },
+        { "id": "gaer",   "navn": "Gær", "rolle": "gaer", "afrunding": 0.5, "afrundingTorgaer": 0.1 }
+      ],
+
+      "indstillinger": {
+        "bordTimer":    { "min": 2,  "max": 8,  "standard": 3,  "trin": 0.25 },
+        "koeleTimer":   { "min": 12, "max": 72, "standard": 24, "trin": 1 },
+        "koekkenTemp":  { "min": 17, "max": 27, "standard": 21, "trin": 0.5 },
+        "koeleskabTemp":{ "min": 2,  "max": 8,  "standard": 5,  "trin": 0.5 },
+        "hydrering":    { "min": 65, "max": 78, "standard": 70, "trin": 1 }
+      },
+
+      "afproevet": {
+        "bord": { "timer": [2.5, 5], "koekkenTemp": [19, 23] },
+        "koel": { "timer": [18, 48], "koekkenTemp": [19, 23], "koeleskabTemp": [3, 7] }
+      },
+
+      "formPresets": [
+        { "id": "30x23", "navn": "30 × 23 cm", "type": "rektangel", "bredde": 30, "laengde": 23, "standard": true },
+        { "id": "33x42", "navn": "33 × 42 cm", "beskrivelse": "stor bradepande", "type": "rektangel", "bredde": 33, "laengde": 42 },
+        { "id": "40x30", "navn": "40 × 30 cm", "type": "rektangel", "bredde": 40, "laengde": 30 }
+      ],
+
+      "flows": {
+        "bord": {
+          "navn": "Kun på bordet",
+          "beskrivelse": "Samlet tid fra sammenrøring til ovn",
+          "tidIndstilling": "bordTimer",
+          "faser": [
+            { "id": "roer",   "tidslinje": "Rør sammen",            "minutter": 5,  "temperatur": "koekken", "vigtig": true },
+            { "id": "salt",   "tidslinje": "Salt og olie",          "minutter": 15, "temperatur": "koekken", "vigtig": true },
+            { "id": "stram1", "tidslinje": "1. strammer",           "minutter": 15, "temperatur": "koekken", "vigtig": true },
+            { "id": "stram2", "tidslinje": "2. strammer", "efter": "derefter hævning i skålen", "strakbar": "rest", "temperatur": "koekken", "vigtig": true },
+            { "id": "form",   "tidslinje": "I formen + tænd ovnen", "minutter": 40, "temperatur": "koekken", "vigtig": true },
+            { "id": "top",    "tidslinje": "Top",                   "minutter": 5,  "temperatur": "koekken", "vigtig": false },
+            { "id": "bag",    "tidslinje": "I ovnen",               "minutter": 15, "temperatur": "ovn",     "vigtig": true }
+          ]
+        },
+        "koel": {
+          "navn": "Med køleskab",
+          "beskrivelse": "Tid i køleskabet",
+          "tidIndstilling": "koeleTimer",
+          "faser": [
+            { "id": "roer",   "tidslinje": "Rør sammen",       "minutter": 5,  "temperatur": "koekken", "vigtig": true },
+            { "id": "salt",   "tidslinje": "Salt og olie",     "minutter": 15, "temperatur": "koekken", "vigtig": true },
+            { "id": "stram1", "tidslinje": "1. strammer",      "minutter": 15, "temperatur": "koekken", "vigtig": true },
+            { "id": "stram2", "tidslinje": "2. strammer", "efter": "derefter ca. 1 time på bordet", "minutter": 60, "temperatur": "koekken", "vigtig": true },
+            { "id": "koel",   "tidslinje": "Sæt i køleskabet", "strakbar": "indstilling", "temperatur": "koeleskab", "nedkoelingTimer": 3, "vigtig": true, "markant": true },
+            { "id": "ud",     "tidslinje": "Tag ud af køleskabet + i formen", "minutter": 90, "temperatur": "opvarmning", "vigtig": true, "markant": true },
+            { "id": "ovn",    "tidslinje": "Tænd ovnen",       "minutter": 25, "temperatur": "opvarmning", "vigtig": true },
+            { "id": "top",    "tidslinje": "Top",              "minutter": 5,  "temperatur": "opvarmning", "vigtig": false },
+            { "id": "bag",    "tidslinje": "I ovnen",          "minutter": 15, "temperatur": "ovn", "vigtig": true }
+          ]
+        }
+      },
+
+      "trin": [
+        {
+          "id": "roer",
+          "titel": "Rør sammen",
+          "varighed": "5 min",
+          "tekst": "Opløs {gaer} (og evt. {sukker} sukker) i {vand} lunkent vand. Rør {mel} mel i, til der ikke er tørt mel tilbage. Lad stå 5 min.",
+          "klarNaar": "Der er ingen tørre melklatter. Dejen er klistret og ujævn – det er helt rigtigt.",
+          "hvorfor": "De 5 minutter lader melet suge vandet, så dejen er nemmere at arbejde med. Saltet venter, så gæren får en god start."
+        },
+        {
+          "id": "salt",
+          "titel": "Salt og olie",
+          "varighed": "1–2 min + 15 min hvil",
+          "tekst": "Tilsæt {salt} salt og {olie} olie, klem det ind med en våd hånd og ælt 1–2 min i skålen. Låg på, hvil 15 min.",
+          "klarNaar": "Olien er klemt helt ind, og dejen hænger sammen i én klump. Den må gerne være lidt ujævn.",
+          "hvorfor": "En våd hånd gør, at dejen ikke klæber til fingrene. Pausen bagefter lader glutenet slappe af, så det næste skridt bliver nemt."
+        },
+        {
+          "id": "stram1",
+          "titel": "1. strammer",
+          "varighed": "1 min + 15 min hvil",
+          "tekst": "Med våd hånd: træk kanten op og fold den ind over midten. Drej skålen en kvart omgang og gentag, 4–6 folder. Vend dejen, så samlingen vender nedad. Låg på, hvil 15 min.",
+          "klarNaar": "Dejen holder formen lidt bedre end før og flyder ikke helt ud.",
+          "hvorfor": "Stræk og fold opbygger gluten uden æltning. Hver fold strækker glutentrådene, og pauserne giver dem tid til at slappe af og blive stærkere."
+        },
+        {
+          "id": "stram2",
+          "titel": "2. strammer",
+          "varighed": "1 min",
+          "tekst": "Gentag. Er dejen stadig meget slap, så giv den en 3. strammer efter 15 min mere.",
+          "klarNaar": "Dejen er glat, spændstig og „stram“ – den holder en rund form i skålen.",
+          "hvorfor": "En slap dej kan ikke holde på luften. Den ekstra strammer giver styrke, især ved høj hydrering eller svagt mel. Tiden er allerede regnet med i hævningen."
+        },
+        {
+          "id": "haev",
+          "flows": ["bord"],
+          "titel": "Hævning",
+          "varighed": "{haevetid}",
+          "tekst": "Låg på, og lad dejen hæve på bordet i ca. {haevetid}, til den er luftig og cirka fordoblet. Gå efter dejen, ikke uret.",
+          "klarNaar": "Cirka fordoblet, med bobler i overfladen og langs skålen. Et fingertryk fjedrer langsomt tilbage. Er den fordoblet før tid, så gå videre.",
+          "hvorfor": "Tiden er beregnet ud fra din køkkentemperatur, men mel, gær og køkken varierer – dejen er facit. Falder den sammen, eller bliver fingertrykket stående helt, er den overhævet: gå straks videre."
+        },
+        {
+          "id": "bordtid",
+          "flows": ["koel"],
+          "titel": "Kom i gang på bordet",
+          "varighed": "ca. 1 time",
+          "tekst": "Låg på, og lad dejen stå ca. 1 time på bordet.",
+          "klarNaar": "Dejen er begyndt at hæve lidt og har små bobler. Den skal ikke være fordoblet.",
+          "hvorfor": "Gæren skal i gang, før dejen bliver kold. Ellers hæver den næsten ikke i køleskabet."
+        },
+        {
+          "id": "koel",
+          "flows": ["koel"],
+          "titel": "I køleskabet",
+          "varighed": "{koeletid}",
+          "tekst": "Tæt låg på skålen (eller dejen over i en olieret beholder med låg), og sæt den i køleskabet i {koeletid}.",
+          "klarNaar": "Når den tages ud, er dejen tydeligt hævet og har bobler – men den hæver videre i formen.",
+          "hvorfor": "Kulden bremser gæren, mens smagen udvikler sig. Derfor bruges mindre gær end på bordet. Låget forhindrer, at dejen tørrer ud og får skind."
+        },
+        {
+          "id": "ud",
+          "flows": ["koel"],
+          "titel": "Ud af køleskabet + i formen",
+          "varighed": "ca. 2 timer før bagning",
+          "tekst": "Smør formen godt med olie, og læg den kolde dej direkte i. Tryk den forsigtigt ud mod kanter og hjørner med oliefingre. Den kolde dej er stiv: vent 15–20 min, og tryk den så færdig i jævn tykkelse. Dæk med et viskestykke.",
+          "klarNaar": "Dejen dækker hele formen i jævn tykkelse.",
+          "hvorfor": "Kold dej er stiv og trækker sig. Efter et kvarter er den blødere og lader sig trykke helt ud uden at revne. Ingen dybe focaccia-huller – de giver en ujævn bund."
+        },
+        {
+          "id": "ovn",
+          "flows": ["koel"],
+          "titel": "Tænd ovnen",
+          "varighed": "20–30 min opvarmning",
+          "tekst": "Ca. 30 min før bagning: Tænd ovnen på max (250–275 °C), over-/undervarme. Dejen hviler videre under viskestykket.",
+          "klarNaar": "Dejen er stuetempereret, luftig og pustet op. Et let fingertryk fjedrer langsomt tilbage.",
+          "hvorfor": "Ovnen skal være helt gennemvarm for at give en sprød bund. Dejen skal op på stuetemperatur – kold dej bager tungt og kompakt."
+        },
+        {
+          "id": "form",
+          "flows": ["bord"],
+          "titel": "I formen + tænd ovnen",
+          "varighed": "5 min",
+          "tekst": "Tænd ovnen på max (250–275 °C), over-/undervarme, og lad den varme op i 20–30 min. Smør formen godt med olie, hæld dejen i, og skub den nænsomt ud mod kanter og hjørner med oliefingre i jævn tykkelse. Ingen dybe focaccia-huller. Trækker dejen sig, så vent 5–10 min og tryk færdig.",
+          "klarNaar": "Dejen dækker hele formen i jævn tykkelse, helt ud i hjørnerne.",
+          "hvorfor": "Dejen trækker sig, fordi glutenet er spændt – efter få minutters pause slapper det af. Olien i formen steger bunden sprød. Dybe huller giver en ujævn bund."
+        },
+        {
+          "id": "hvil",
+          "flows": ["bord"],
+          "titel": "Hvil i formen",
+          "varighed": "30–40 min",
+          "tekst": "Læg et viskestykke over, og lad dejen hvile 30–40 min.",
+          "klarNaar": "Dejen er pustet op igen med små bobler, og et let fingertryk fjedrer langsomt tilbage.",
+          "hvorfor": "Når dejen trykkes ud, mister den luft. Hvilet giver den luften tilbage, så bunden bliver luftig og ikke kompakt."
+        },
+        {
+          "id": "top",
+          "titel": "Top og bag",
+          "varighed": "14–18 min",
+          "tekst": "Fordel sauce, ost og toppings. Bag på nederste eller næstnederste rille i 14–18 min. Kig efter ca. 12 min: mangler osten farve, så flyt pizzaen op på midterste rille de sidste 2–3 min. Sæt formen i blød med det samme.",
+          "klarNaar": "Bunden er gylden og sprød – løft et hjørne med en paletkniv og tjek. Osten bobler og har lidt farve.",
+          "hvorfor": "Nederst i ovnen får bunden mest varme direkte fra formen. Øverst får osten farve. Formen i blød med det samme sparer dig for skrubberiet."
+        }
+      ]
+    }
+  ]
+}
